@@ -1,0 +1,26 @@
+<section id="systems" class="tone2" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">06 · Systems under test</p>
+<h2 class="title a" style="--i:1">Five systems. Each hides one planted bug.</h2>
+<div style="margin-top:64px;display:flex;flex-direction:column">
+<div class="a-fade" style="--i:2;display:grid;grid-template-columns:320px 600px 744px;padding:0 0 18px;border-bottom:1px solid #262732">
+<p class="card-k" style="color:#8A8D99">SYSTEM</p><p class="card-k" style="color:#8A8D99">WHAT IT DOES</p><p class="card-k" style="color:#8A8D99">PLANTED BUG</p>
+</div>
+<div class="a" style="--i:3;display:grid;grid-template-columns:320px 600px 744px;align-items:center;padding:24px 0;border-bottom:1px solid #262732">
+<p style="margin:0;font-size:32px;font-weight:600">Bank account</p><p class="body">Deposits, withdrawals, transfers</p><p class="body" style="color:#FF9A9A">Funds check uses the largest deposit, not the balance</p>
+</div>
+<div class="a" style="--i:4;display:grid;grid-template-columns:320px 600px 744px;align-items:center;padding:24px 0;border-bottom:1px solid #262732">
+<p style="margin:0;font-size:32px;font-weight:600">Shopping cart</p><p class="body">Items and the coupons SAVE10, FLAT20</p><p class="body" style="color:#FF9A9A">FLAT20 is not capped, so a total can go below zero</p>
+</div>
+<div class="a" style="--i:5;display:grid;grid-template-columns:320px 600px 744px;align-items:center;padding:24px 0;border-bottom:1px solid #262732">
+<p style="margin:0;font-size:32px;font-weight:600">Sorting</p><p class="body">Hand-written merge sort over integers</p><p class="body" style="color:#FF9A9A">Equal values from the two halves merge into one</p>
+</div>
+<div class="a" style="--i:6;display:grid;grid-template-columns:320px 600px 744px;align-items:center;padding:24px 0;border-bottom:1px solid #262732">
+<p style="margin:0;font-size:32px;font-weight:600">CSV codec</p><p class="body">Encodes a row of fields and decodes it back</p><p class="body" style="color:#FF9A9A">A double quote inside a field is never escaped</p>
+</div>
+<div class="a" style="--i:7;display:grid;grid-template-columns:320px 600px 744px;align-items:center;padding:24px 0">
+<p style="margin:0;font-size:32px;font-weight:600">Sign-up validator</p><p class="body">Checks username, email and password</p><p class="body" style="color:#FF9A9A">An 8-character password counts as too short</p>
+</div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">07</p></div>
+<aside>These are the five systems. Each one is small but realistic business logic, and each has one planted bug of the kind that slips through code review. A bank whose funds check looks at the wrong number. A coupon that is not capped. A sort that drops duplicates. A CSV encoder that forgets to escape quotes. And an off-by-one in a password length check.</aside>
+</section>

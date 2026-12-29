@@ -1,0 +1,15 @@
+<section id="demo" class="tone2" data-transition="fade" data-transition-style="zoom 800ms" style="flex-direction:row;gap:64px;align-items:flex-start">
+<div style="width:520px;flex-shrink:0;display:flex;flex-direction:column">
+<p class="eyebrow a" style="--i:0">08 · Live demo</p>
+<h2 class="title a" style="--i:1">Watch a bug get caught.</h2>
+<div style="margin-top:56px;display:flex;flex-direction:column;gap:28px">
+<div class="a" style="--i:3;display:flex;gap:24px;align-items:flex-start"><p class="pill" style="padding:6px 18px">1</p><p class="lead" style="font-size:28px">Open the Lab and pick <span class="hi">Bank account</span></p></div>
+<div class="a" style="--i:4;display:flex;gap:24px;align-items:flex-start"><p class="pill" style="padding:6px 18px">2</p><p class="lead" style="font-size:28px">Switch on <span class="hi">Inject bug</span></p></div>
+<div class="a" style="--i:5;display:flex;gap:24px;align-items:flex-start"><p class="pill" style="padding:6px 18px">3</p><p class="lead" style="font-size:28px">Press <span class="hi">Run suite</span>: Hypothesis, 200 inputs per rule</p></div>
+<div class="a" style="--i:6;display:flex;gap:24px;align-items:flex-start"><p class="pill" style="padding:6px 18px">4</p><p class="lead" style="font-size:28px">The red point is the first failure; the card on the right shows it shrinking</p></div>
+</div>
+</div>
+<img class="a-drift" style="--i:3;width:1080px;height:705px;object-fit:contain;border-radius:20px;border:1px solid #2C2D38;background:#08090B" src="/_blob/42f74da7b4945d482baa878c48f8da31" alt="The Invariant Lab after a Hypothesis run on the bank account with the bug on: the chart of the never_negative rule with its first failure, the shrinking card, the rule code and the list of rules">
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">09</p></div>
+<aside>Now a short live demo. Start the app with start-invariant.bat, open the Lab, choose the bank account, switch on the planted bug and press Run suite. Each dot on the chart is one generated input. The red point is where Hypothesis broke the never-negative rule. The shrinking card on the right shows how the failing input got smaller, step by step. If the live demo fails, this screenshot shows the same run.</aside>
+</section>

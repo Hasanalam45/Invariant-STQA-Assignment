@@ -1,0 +1,30 @@
+<section id="idea" data-transition="push" data-transition-style="cover right 700ms">
+<svg class="bg-full a-glow" data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><radialGradient id="idGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#7C68FF" stop-opacity="0.28"/><stop offset="1" stop-color="#7C68FF" stop-opacity="0"/></radialGradient></defs><ellipse cx="960" cy="640" rx="900" ry="380" fill="url(#idGlow)"/></svg>
+<p class="eyebrow a" style="--i:0">02 · The idea</p>
+<h2 class="title a" style="--i:1">Write the rule once. Let the computer hunt.</h2>
+<div style="margin-top:80px;display:flex;align-items:stretch">
+<div class="card a-pop" style="--i:3;width:490px">
+<div class="icon-chip"><x-icon name="Lightning"></x-icon></div>
+<p class="card-k">01 · GENERATE</p>
+<h3 class="card-t">Random inputs</h3>
+<p class="card-b">A strategy describes valid inputs. Hypothesis draws hundreds of them: empty lists, huge numbers, odd Unicode.</p>
+</div>
+<x-connector class="a-fade" head="end" style="--i:5;width:96px;height:0;align-self:center;color:#7C68FF;border-width:3px"></x-connector>
+<div class="card a-pop" style="--i:5;width:490px">
+<div class="icon-chip"><x-icon name="CheckCircle"></x-icon></div>
+<p class="card-k">02 · CHECK</p>
+<h3 class="card-t">The rule must hold</h3>
+<p class="card-b">Each input runs through the real code. The property asserts something that is true for every input.</p>
+</div>
+<x-connector class="a-fade" head="end" style="--i:7;width:96px;height:0;align-self:center;color:#7C68FF;border-width:3px"></x-connector>
+<div class="card a-pop" style="--i:7;width:490px;border-color:#4A3FA0">
+<div class="icon-chip"><x-icon name="Search"></x-icon></div>
+<p class="card-k">03 · SHRINK</p>
+<h3 class="card-t">Smallest failure</h3>
+<p class="card-b">When a rule breaks, the failing input is cut down step by step to the simplest one that still fails.</p>
+</div>
+</div>
+<p class="body a" style="--i:9;margin-top:56px;color:#8A8D99">From QuickCheck (Haskell, 2000) → <span class="hi">Hypothesis</span> for Python → <span class="hi">fast-check</span> for JavaScript</p>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">03</p></div>
+<aside>Property-based testing has three steps. First, generate: we describe what valid input looks like, and the library draws hundreds of random examples. Second, check: every input runs through the real code and a rule, the property, must hold. Third, shrink: when a rule breaks, the library keeps trying smaller inputs until it finds the simplest one that still fails. The idea comes from QuickCheck in Haskell. Hypothesis brings it to Python, and fast-check to JavaScript.</aside>
+</section>

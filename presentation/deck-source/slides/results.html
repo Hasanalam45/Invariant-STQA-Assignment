@@ -1,0 +1,21 @@
+<section id="results" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">09 · Results · seed 80412 · 200 inputs per rule</p>
+<h2 class="title a" style="--i:1">Every bug caught. No false alarms.</h2>
+<div style="margin-top:64px;display:flex;gap:64px">
+<div style="width:520px;flex-shrink:0;display:flex;flex-direction:column;gap:40px">
+<div class="a" style="--i:3"><p class="big" style="font-size:96px">≈ 8,000</p><p class="big-label">random inputs on the correct code</p></div>
+<div class="a" style="--i:4"><p class="big ok" style="font-size:96px">0</p><p class="big-label">false alarms with the bugs off</p></div>
+<div class="a" style="--i:5"><p class="big hi" style="font-size:96px">5 / 5</p><p class="big-label">bugs caught by both engines</p></div>
+</div>
+<div class="card a-drift" style="--i:5;flex:1;padding:36px 44px;gap:0">
+<p class="card-k" style="margin-bottom:12px">SMALLEST FAILING INPUT · HYPOTHESIS</p>
+<div class="a" style="--i:6;display:grid;grid-template-columns:170px 1fr;align-items:center;padding:22px 0;border-bottom:1px solid #262732"><p style="margin:0;font-size:32px;font-weight:600">Bank</p><p class="body mono" style="color:#E4E1FF">[deposit(B, 0.01), withdraw(B, 0.01), withdraw(B, 0.01)]</p></div>
+<div class="a" style="--i:7;display:grid;grid-template-columns:170px 1fr;align-items:center;padding:22px 0;border-bottom:1px solid #262732"><p style="margin:0;font-size:32px;font-weight:600">Cart</p><p class="body mono" style="color:#E4E1FF">[] + coupon FLAT20 → total −20.00</p></div>
+<div class="a" style="--i:8;display:grid;grid-template-columns:170px 1fr;align-items:center;padding:22px 0;border-bottom:1px solid #262732"><p style="margin:0;font-size:32px;font-weight:600">Sorting</p><p class="body mono" style="color:#E4E1FF">[0, 0] → [0]</p></div>
+<div class="a" style="--i:9;display:grid;grid-template-columns:170px 1fr;align-items:center;padding:22px 0;border-bottom:1px solid #262732"><p style="margin:0;font-size:32px;font-weight:600">CSV</p><p class="body mono" style="color:#E4E1FF">["\""] → [""]</p></div>
+<div class="a" style="--i:10;display:grid;grid-template-columns:170px 1fr;align-items:center;padding:22px 0"><p style="margin:0;font-size:32px;font-weight:600">Sign-up</p><p class="body mono" style="color:#E4E1FF">password "Aa000000" → rejected</p></div>
+</div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">10</p></div>
+<aside>We ran every system with both engines, with the bug off and on: twenty runs, seed 80412, two hundred inputs per rule. With the bugs off, about eight thousand random inputs produced zero false alarms. With the bugs on, both engines caught all five bugs. And look at the shrunk inputs on the right: an empty cart with FLAT20 gives minus twenty. Sorting zero, zero returns one zero. A single quote character breaks CSV. Each one reads like a bug report.</aside>
+</section>

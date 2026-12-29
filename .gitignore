@@ -1,0 +1,12 @@
+# Packages and build output
+node_modules/
+.next/
+*.tsbuildinfo
+__pycache__/
+.hypothesis/
+.pytest_cache/
+presentation/_build/preview.html
+report/_build/report.html
+
+# Not part of this assignment
+AOA-Assignment-2-*.pdf

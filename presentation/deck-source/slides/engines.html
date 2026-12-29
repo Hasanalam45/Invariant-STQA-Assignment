@@ -1,0 +1,18 @@
+<section id="engines" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">12 · Engines compared</p>
+<h2 class="title a" style="--i:1">Hypothesis vs fast-check.</h2>
+<div style="margin-top:56px;display:flex;flex-direction:column">
+<div class="a-fade" style="--i:2;display:grid;grid-template-columns:400px 632px 632px;align-items:end;padding-bottom:20px;border-bottom:1px solid #262732">
+<p class="card-k" style="color:#8A8D99">SEED 80412 · 200 PER RULE</p>
+<div><p class="card-k">PYTHON</p><p style="margin:6px 0 0;font-size:44px;font-weight:600;letter-spacing:-0.02em">Hypothesis</p></div>
+<div><p class="card-k">JAVASCRIPT</p><p style="margin:6px 0 0;font-size:44px;font-weight:600;letter-spacing:-0.02em">fast-check</p></div>
+</div>
+<div class="a" style="--i:3;display:grid;grid-template-columns:400px 632px 632px;align-items:center;padding:24px 0;border-bottom:1px solid #262732"><p class="lead" style="color:#F2F2F5">Time per system</p><p class="lead">3.6–7.8 s, real HTTP calls</p><p class="lead"><span class="hi">6–67 ms</span>, about 100× faster</p></div>
+<div class="a" style="--i:4;display:grid;grid-template-columns:400px 632px 632px;align-items:center;padding:24px 0;border-bottom:1px solid #262732"><p class="lead" style="color:#F2F2F5">Bugs caught</p><p class="lead">5 of 5</p><p class="lead">5 of 5</p></div>
+<div class="a" style="--i:5;display:grid;grid-template-columns:400px 632px 632px;align-items:center;padding:24px 0;border-bottom:1px solid #262732"><p class="lead" style="color:#F2F2F5">Smallest inputs</p><p class="lead"><span class="hi">Simpler:</span> [0, 0], all 0.01</p><p class="lead">[5, 5], 510.30 left</p></div>
+<div class="a" style="--i:6;display:grid;grid-template-columns:400px 632px 632px;align-items:center;padding:24px 0;border-bottom:1px solid #262732"><p class="lead" style="color:#F2F2F5">Default text</p><p class="lead"><span class="hi">All of Unicode:</span> found the real bug</p><p class="lead">ASCII: missed it</p></div>
+<div class="a" style="--i:7;display:grid;grid-template-columns:400px 632px 632px;align-items:center;padding:24px 0"><p class="lead" style="color:#F2F2F5">What it tests</p><p class="lead">The whole API, end to end</p><p class="lead">Functions inside Node</p></div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">13</p></div>
+<aside>Both engines caught all five bugs. fast-check is about a hundred times faster here, because it calls the code directly inside Node. Hypothesis is slower because every input goes over HTTP, but that also means it tests the real API end to end. Hypothesis shrank further, to zeros and one-cent amounts, and its default text strategy covers all of Unicode, which is why it found the real bug.</aside>
+</section>

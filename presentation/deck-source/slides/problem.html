@@ -1,0 +1,23 @@
+<section id="problem" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">01 · The problem</p>
+<h2 class="title a" style="--i:1">Example tests only check what you thought of.</h2>
+<div style="margin-top:64px;display:flex;gap:64px;align-items:flex-start">
+<div class="a-drift" style="--i:3;width:940px;flex-shrink:0">
+<p class="code-label">backend/test/systems.test.js</p>
+<pre class="code"><span class="n">test</span>(<span class="s">'deposit then withdraw'</span>, () => {
+  <span class="k">const</span> { accounts } = bank.<span class="n">run</span>({ ops: [
+    { type: <span class="s">'deposit'</span>,  account: <span class="s">'A'</span>, amount: <span class="d">5000</span> },
+    { type: <span class="s">'withdraw'</span>, account: <span class="s">'A'</span>, amount: <span class="d">2000</span> },
+  ] });
+  assert.<span class="n">equal</span>(accounts.A.balance, <span class="d">3000</span>);
+});</pre>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:36px;padding-top:44px">
+<div class="a" style="--i:5;display:flex;align-items:baseline;gap:32px"><p class="big" style="width:110px">2</p><p class="lead">example tests in our project</p></div>
+<div class="a" style="--i:6;display:flex;align-items:baseline;gap:32px"><p class="big" style="width:110px">2</p><p class="lead">bugs planted in the code they test</p></div>
+<div class="a" style="--i:8;display:flex;align-items:baseline;gap:32px"><p class="big bad" style="width:110px">0</p><p class="lead">bugs caught: <span class="bad">both tests still pass</span> with the bugs on</p></div>
+</div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">02</p></div>
+<aside>This is a normal example-based test from our project. Deposit 50, withdraw 20, expect 30. It passes. Then we switched on a planted bug in the bank, where the funds check compares a withdrawal with the largest earlier deposit instead of the balance. The test still passes. Our CSV example test also passes with its bug on. The bugs only appear on inputs nobody thought to write down. That is the problem property-based testing solves.</aside>
+</section>

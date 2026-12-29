@@ -1,0 +1,29 @@
+<section id="lessons" class="tone2" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">13 · Lessons</p>
+<h2 class="title a" style="--i:1">What we learned.</h2>
+<div style="margin-top:96px;display:grid;grid-template-columns:538px 538px 538px;gap:25px">
+<div class="card a-pop" style="--i:3">
+<div class="icon-chip"><x-icon name="Lightbulb"></x-icon></div>
+<h3 class="card-t">A few rules go far</h3>
+<p class="card-b">Three to five rules per system caught every planted bug, and one real bug we never planted.</p>
+</div>
+<div class="card a-pop" style="--i:4">
+<div class="icon-chip"><x-icon name="Warning"></x-icon></div>
+<h3 class="card-t">One rule is rarely enough</h3>
+<p class="card-b"><span class="hi">output_is_ordered</span> held while the sort was losing values. The length and permutation rules caught it.</p>
+</div>
+<div class="card a-pop" style="--i:5">
+<div class="icon-chip"><x-icon name="Tool"></x-icon></div>
+<h3 class="card-t">Generators decide what you find</h3>
+<p class="card-b">fast-check missed the Unicode bug only because its default strings are ASCII.</p>
+</div>
+</div>
+<div class="a" style="--i:7;margin-top:72px;display:flex;gap:24px;align-items:center;flex-wrap:wrap">
+<p class="card-k" style="color:#8A8D99">LIMITS</p>
+<p class="body">Hypothesis over HTTP is about 100× slower</p><p class="body" style="color:#4A4C58">·</p>
+<p class="body">weak rules give false confidence</p><p class="body" style="color:#4A4C58">·</p>
+<p class="body">stateful testing is the next step</p>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">14</p></div>
+<aside>Three lessons. First, a few rules go a long way: three to five per system found every bug. Second, one rule is rarely enough: the output of the broken sort was still in order, so we needed the length and permutation rules too. Third, the generator decides what you can find: fast-check missed the Unicode bug only because of its default strings. Limits: sending every input over HTTP is slow, a weak rule gives false confidence, and testing longer stateful sequences is the next step.</aside>
+</section>

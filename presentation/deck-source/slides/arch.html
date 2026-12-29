@@ -1,0 +1,30 @@
+<section id="arch" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">05 · Architecture</p>
+<h2 class="title a" style="--i:1">How a run flows.</h2>
+<div style="margin-top:96px;display:flex;align-items:stretch">
+<div class="card a-pop" style="--i:3;width:490px">
+<p class="card-k">BROWSER · NEXT.JS</p>
+<h3 class="card-t">Dashboard</h3>
+<p class="card-b">Starts a run with <span class="hi">POST /api/runs</span>, then streams every event live over Server-Sent Events.</p>
+</div>
+<x-connector class="a-fade" head="both" style="--i:5;width:96px;height:0;align-self:center;color:#7C68FF;border-width:3px"></x-connector>
+<div class="card a-pop" style="--i:5;width:490px;border-color:#4A3FA0;background:#16142A">
+<p class="card-k">NODE.JS · EXPRESS 5</p>
+<h3 class="card-t">API and runner</h3>
+<p class="card-b">Creates the run, calls fast-check in-process, spawns pytest for Hypothesis and saves every result.</p>
+</div>
+<x-connector class="a-fade" head="both" style="--i:7;width:96px;height:0;align-self:center;color:#7C68FF;border-width:3px"></x-connector>
+<div class="card a-pop" style="--i:7;width:490px">
+<p class="card-k">PYTHON · HYPOTHESIS</p>
+<h3 class="card-t">Test suite</h3>
+<p class="card-b">Generates inputs, sends each one to <span class="hi">POST /api/sut/:id</span> and prints one <span class="hi">@@EVENT</span> line per example.</p>
+</div>
+</div>
+<div class="card a-drift" style="--i:9;margin-top:56px;flex-direction:row;align-items:center;gap:20px;padding:28px 40px">
+<p class="card-k" style="margin-right:12px">SYSTEMS UNDER TEST</p>
+<p class="pill">bank</p><p class="pill">cart</p><p class="pill">sorting</p><p class="pill">csv</p><p class="pill">signup</p>
+<p class="body" style="margin-left:auto">each with a planted-bug switch</p>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">06</p></div>
+<aside>Here is how one run flows. The dashboard asks the Express API to start a run. For fast-check, Express calls the systems directly. For Hypothesis, Express starts pytest. Each generated input is sent back to the real API, so the whole HTTP path is tested. The test prints one event line per example, Express reads them, and streams them to the browser, which draws the chart live.</aside>
+</section>

@@ -1,0 +1,15 @@
+<section id="realbug" data-transition="fade" data-transition-style="zoom 800ms" style="background:linear-gradient(140deg,#6A58F2 0%,#4636B8 100%);color:#FBFAFF">
+<svg class="bg-full a-glow" data-alt="decorative" width="1920" height="1080" viewBox="0 0 1920 1080"><defs><radialGradient id="rbGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#FBFAFF" stop-opacity="0.22"/><stop offset="1" stop-color="#FBFAFF" stop-opacity="0"/></radialGradient></defs><circle cx="1640" cy="160" r="560" fill="url(#rbGlow)"/></svg>
+<p class="eyebrow a" style="--i:0;color:#E6E1FF">11 · A real bug, not a planted one</p>
+<h2 class="title a" style="--i:1;color:#FBFAFF">Hypothesis found a bug we never wrote a test for.</h2>
+<div class="a-pop" style="--i:3;margin-top:64px;align-self:flex-start;background:#2B2178;border-radius:28px;padding:40px 56px">
+<p class="mono" style="margin:0;font-size:96px;font-weight:500;letter-spacing:-0.02em;color:#FBFAFF">"000000𐀀".length === 8</p>
+</div>
+<div style="margin-top:56px;display:flex;gap:64px">
+<div class="a" style="--i:5;width:520px"><p class="card-k" style="color:#E6E1FF">THE INPUT</p><p class="lead" style="margin-top:12px;color:#F4F2FF">7 characters, but the last one takes two UTF-16 units, so the password passed</p></div>
+<div class="a" style="--i:6;width:520px"><p class="card-k" style="color:#E6E1FF">THE FIX</p><p class="lead" style="margin-top:12px;color:#F4F2FF">Count code points: <span class="mono">[...password].length</span></p></div>
+<div class="a" style="--i:7;width:520px"><p class="card-k" style="color:#E6E1FF">WHY ONLY HYPOTHESIS</p><p class="lead" style="margin-top:12px;color:#F4F2FF">Its text covers all of Unicode; fast-check’s default is plain ASCII</p></div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l" style="color:#E6E1FF">Invariant · Property-based testing</p><p class="foot-r" style="color:#E6E1FF">12</p></div>
+<aside>This is our favourite finding, because we did not plant it. With all bugs switched off, Hypothesis still broke the short-passwords rule. Its input was six zeros and one rare character, U+10000. That is seven characters, so it should be rejected. But JavaScript’s length counts UTF-16 code units, and that character takes two, so the validator saw eight and accepted it. We fixed it by counting code points. fast-check missed it, because its default strings are ASCII. Nobody would have written this test by hand.</aside>
+</section>

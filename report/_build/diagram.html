@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#fff}
+  svg{display:block;font-family:Geist,'Segoe UI',sans-serif}
+  .t{font-size:15px;font-weight:600;fill:#14151a}
+  .s{font-size:12px;fill:#5b5e68}
+  .m{font-family:'Geist Mono',Consolas,monospace;font-size:11.5px;fill:#5b4fd6}
+  .lab{font-family:'Geist Mono',Consolas,monospace;font-size:11px;fill:#3d3f47}
+  .cap{font-size:11px;font-weight:600;letter-spacing:.08em;fill:#7c68ff}
+</style></head>
+<body>
+<svg width="1200" height="520" viewBox="0 0 1200 520" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3d3f47"/></marker>
+    <marker id="v" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7c68ff"/></marker>
+  </defs>
+
+  <!-- Browser -->
+  <rect x="8" y="70" width="205" height="200" rx="14" fill="#f6f6f8" stroke="#d9dae0"/>
+  <text x="26" y="98" class="cap">BROWSER · :3000</text>
+  <text x="26" y="126" class="t">Next.js 16 dashboard</text>
+  <text x="26" y="148" class="s">React 19 · Tailwind v4 · motion</text>
+  <text x="26" y="180" class="s">Lab: start runs, live chart,</text>
+  <text x="26" y="197" class="s">shrink timeline, rule code</text>
+  <text x="26" y="222" class="s">Runs: history, engine compare</text>
+  <text x="26" y="247" class="s">Learn: interactive tutorial</text>
+
+  <!-- Express API -->
+  <rect x="336" y="30" width="460" height="470" rx="16" fill="#f7f5ff" stroke="#7c68ff" stroke-width="1.5"/>
+  <text x="352" y="58" class="cap">NODE.JS · EXPRESS 5 API · :4000</text>
+
+  <rect x="352" y="75" width="428" height="70" rx="10" fill="#fff" stroke="#c9c1ff"/>
+  <text x="375" y="102" class="t">REST routes + Server-Sent Events</text>
+  <text x="375" y="125" class="m">/api/systems  /api/runs  /api/runs/:id/events</text>
+
+  <rect x="352" y="180" width="428" height="58" rx="10" fill="#fff" stroke="#c9c1ff"/>
+  <text x="375" y="205" class="t">Run store (event reducer)</text>
+  <text x="375" y="226" class="m">runs.js → data/runs.json (last 40 runs)</text>
+
+  <rect x="352" y="275" width="205" height="86" rx="10" fill="#fff" stroke="#c9c1ff"/>
+  <text x="373" y="301" class="t">fast-check engine</text>
+  <text x="373" y="322" class="s">JavaScript, in-process</text>
+  <text x="373" y="342" class="m">fc.asyncProperty</text>
+
+  <rect x="577" y="275" width="203" height="86" rx="10" fill="#fff" stroke="#c9c1ff"/>
+  <text x="598" y="301" class="t">Hypothesis runner</text>
+  <text x="598" y="322" class="s">child_process.spawn</text>
+  <text x="598" y="342" class="m">parses @@EVENT lines</text>
+
+  <rect x="352" y="400" width="428" height="82" rx="10" fill="#fff" stroke="#c9c1ff"/>
+  <text x="375" y="425" class="t">Systems under test (planted bug switch)</text>
+  <g class="m">
+    <rect x="375" y="440" width="66" height="26" rx="6" fill="#efecff"/><text x="390" y="457">bank</text>
+    <rect x="449" y="440" width="66" height="26" rx="6" fill="#efecff"/><text x="466" y="457">cart</text>
+    <rect x="523" y="440" width="80" height="26" rx="6" fill="#efecff"/><text x="537" y="457">sorting</text>
+    <rect x="611" y="440" width="62" height="26" rx="6" fill="#efecff"/><text x="630" y="457">csv</text>
+    <rect x="681" y="440" width="80" height="26" rx="6" fill="#efecff"/><text x="699" y="457">signup</text>
+  </g>
+
+  <!-- Python -->
+  <rect x="905" y="200" width="285" height="190" rx="14" fill="#f6f6f8" stroke="#d9dae0"/>
+  <text x="922" y="228" class="cap">PYTHON · tests-py/</text>
+  <text x="922" y="256" class="t">pytest + Hypothesis</text>
+  <text x="922" y="280" class="s">@given strategies generate inputs</text>
+  <text x="922" y="300" class="s">properties = assert statements</text>
+  <text x="922" y="320" class="s">shrinking to a minimal failure</text>
+  <text x="922" y="346" class="m">test_bank.py  test_cart.py</text>
+  <text x="922" y="364" class="m">test_sorting.py  test_csv.py</text>
+  <text x="922" y="382" class="m">test_signup.py</text>
+
+  <!-- arrows -->
+  <path d="M213,100 H353" stroke="#3d3f47" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="222" y="92" class="lab">POST /api/runs</text>
+  <path d="M355,128 H215" stroke="#7c68ff" stroke-width="1.5" fill="none" marker-end="url(#v)"/>
+  <text x="222" y="146" class="lab" style="fill:#5b4fd6">SSE events</text>
+
+  <path d="M570,145 V178" stroke="#3d3f47" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="578" y="167" class="lab">create run</text>
+
+  <path d="M457,275 V240" stroke="#7c68ff" stroke-width="1.5" fill="none" marker-end="url(#v)"/>
+  <path d="M682,275 V240" stroke="#7c68ff" stroke-width="1.5" fill="none" marker-end="url(#v)"/>
+  <text x="465" y="262" class="lab" style="fill:#5b4fd6">events</text>
+  <text x="690" y="262" class="lab" style="fill:#5b4fd6">events</text>
+
+  <path d="M457,361 V398" stroke="#3d3f47" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="465" y="384" class="lab">direct call</text>
+
+  <path d="M796,300 H903" stroke="#3d3f47" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="808" y="292" class="lab">spawn pytest</text>
+  <path d="M905,336 H798" stroke="#7c68ff" stroke-width="1.5" fill="none" marker-end="url(#v)"/>
+  <text x="804" y="354" class="lab" style="fill:#5b4fd6">@@EVENT stdout</text>
+
+  <path d="M1047,390 V470 H787" stroke="#3d3f47" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+  <text x="845" y="462" class="lab">HTTP POST /api/sut/:id</text>
+</svg>
+</body></html>
+
+

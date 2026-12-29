@@ -1,0 +1,18 @@
+{
+  "name": "invariant-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Express API for Invariant: systems under test plus a test runner that drives Hypothesis (Python) and fast-check (Node).",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "dev": "node --watch --env-file-if-exists=.env src/server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "fast-check": "^4.3.0"
+  }
+}

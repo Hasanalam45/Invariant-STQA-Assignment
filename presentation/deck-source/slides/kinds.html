@@ -1,0 +1,15 @@
+<section id="kinds" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">07 · Properties</p>
+<h2 class="title a" style="--i:1">Twenty rules, six kinds of property.</h2>
+<div style="margin-top:64px;display:grid;grid-template-columns:538px 538px 538px;gap:24px">
+<div class="card a-pop" style="--i:2"><h3 class="card-t">Invariant</h3><p class="body mono hi">balance ≥ 0 after any operations</p></div>
+<div class="card a-pop" style="--i:3"><h3 class="card-t">Round trip</h3><p class="body mono hi">decode(encode(row)) == row</p></div>
+<div class="card a-pop" style="--i:4"><h3 class="card-t">Inverse</h3><p class="body mono hi">deposit x, withdraw x → same balance</p></div>
+<div class="card a-pop" style="--i:5"><h3 class="card-t">Idempotence</h3><p class="body mono hi">sort(sort(x)) == sort(x)</p></div>
+<div class="card a-pop" style="--i:6"><h3 class="card-t">Model / oracle</h3><p class="body mono hi">subtotal == Σ price × quantity</p></div>
+<div class="card a-pop" style="--i:7"><h3 class="card-t">Order independence</h3><p class="body mono hi">any order of items → same total</p></div>
+</div>
+<p class="body a" style="--i:9;margin-top:48px">Bugs are often caught by more than one rule, and one rule is rarely enough: <span class="hi">output_is_ordered</span> alone misses the sorting bug.</p>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">08</p></div>
+<aside>The hard part of property-based testing is finding good rules. Most fall into a few patterns. Invariants: something is always true, like a balance never going negative. Round trips: encode then decode gives the input back. Inverses: deposit then withdraw cancels out. Idempotence: sorting twice is the same as sorting once. A model or oracle: compare with a simpler version. And order independence. We wrote twenty rules using these patterns.</aside>
+</section>

@@ -1,0 +1,19 @@
+<section id="shrink" class="tone2" data-transition="fade" data-transition-style="black 800ms">
+<p class="eyebrow a" style="--i:0">10 · Shrinking · bank, never_negative</p>
+<h2 class="title a" style="--i:1">From 12 random operations to 3.</h2>
+<div style="margin-top:56px;display:flex;flex-direction:column;gap:16px">
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Found</p><div class="a-wipe" style="--i:2;width:1100px;height:40px;border-radius:10px;background:linear-gradient(90deg,#FF6B6B,#C94B6B)"></div><p class="body mono" style="color:#F2F2F5">12 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Step 4</p><div class="a-wipe" style="--i:4;width:1008px;height:40px;border-radius:10px;background:linear-gradient(90deg,#9B7BFF,#7C68FF)"></div><p class="body mono" style="color:#F2F2F5">11 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Step 11</p><div class="a-wipe" style="--i:5;width:825px;height:40px;border-radius:10px;background:linear-gradient(90deg,#9B7BFF,#7C68FF)"></div><p class="body mono" style="color:#F2F2F5">9 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Step 19</p><div class="a-wipe" style="--i:6;width:642px;height:40px;border-radius:10px;background:linear-gradient(90deg,#9B7BFF,#7C68FF)"></div><p class="body mono" style="color:#F2F2F5">7 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Step 22</p><div class="a-wipe" style="--i:7;width:367px;height:40px;border-radius:10px;background:linear-gradient(90deg,#9B7BFF,#7C68FF)"></div><p class="body mono" style="color:#F2F2F5">4 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono" style="color:#8A8D99">Step 23</p><div class="a-wipe" style="--i:8;width:275px;height:40px;border-radius:10px;background:linear-gradient(90deg,#9B7BFF,#7C68FF)"></div><p class="body mono" style="color:#F2F2F5">3 ops</p></div>
+<div style="display:grid;grid-template-columns:200px 1120px 344px;align-items:center"><p class="body mono ok">Step 73</p><div class="a-wipe" style="--i:10;width:275px;height:40px;border-radius:10px;background:linear-gradient(90deg,#6BF0B0,#3DD68C)"></div><p class="body mono ok">3 ops, all 0.01</p></div>
+</div>
+<div class="card a-drift" style="--i:12;margin-top:44px;gap:8px;padding:28px 40px;border-color:#2F6B50;background:#0F1A16">
+<p class="lead mono" style="color:#E9FFF4">deposit(B, 0.01) → withdraw(B, 0.01) → withdraw(B, 0.01)</p>
+<p class="body" style="color:#9FE3C1">balance −0.01: the check used the largest deposit, not the balance</p>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">11</p></div>
+<aside>This is the most interesting result. Hypothesis first broke the never-negative rule with a random history of twelve operations, which tells you very little. It then took seventy-three shrink steps in under two seconds. First it removed whole operations, twelve down to three. Then it simplified what was left: one account, withdrawals instead of transfers, every amount down to one cent. The final input explains the bug by itself: deposit one cent, withdraw one cent, and a second withdrawal is still allowed because the check compares with the largest deposit, not the balance.</aside>
+</section>

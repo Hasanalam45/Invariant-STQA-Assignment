@@ -1,0 +1,25 @@
+<section id="code" class="tone2" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow a" style="--i:0">03 · In code</p>
+<h2 class="title a" style="--i:1">From one example to every input.</h2>
+<div style="margin-top:72px;display:flex;gap:64px">
+<div class="a-drift" style="--i:3;width:800px;display:flex;flex-direction:column">
+<p class="code-label">EXAMPLE-BASED · pytest</p>
+<pre class="code" style="height:330px"><span class="k">def</span> <span class="n">test_withdraw</span>():
+    acc = <span class="n">Account</span>()
+    acc.<span class="n">deposit</span>(<span class="d">50.00</span>)
+    acc.<span class="n">withdraw</span>(<span class="d">20.00</span>)
+    <span class="k">assert</span> acc.balance == <span class="d">30.00</span></pre>
+<p class="pill" style="margin-top:28px;align-self:flex-start;background:#14151B;border-color:#2C2D38;color:#B9BBC6">Checks 1 case you picked</p>
+</div>
+<div class="a-drift" style="--i:5;width:800px;display:flex;flex-direction:column">
+<p class="code-label" style="color:#B4A9FF">PROPERTY-BASED · Hypothesis</p>
+<pre class="code" style="height:330px;border-color:#4A3FA0"><span class="d">@given</span>(ops=operations)
+<span class="k">def</span> <span class="n">test_never_negative</span>(ops):
+    <span class="k">for</span> acc, s <span class="k">in</span> <span class="n">balances</span>(ops).<span class="n">items</span>():
+        <span class="k">assert</span> s[<span class="s">"balance"</span>] >= <span class="d">0</span></pre>
+<p class="pill" style="margin-top:28px;align-self:flex-start">Checks 200+ random histories every run</p>
+</div>
+</div>
+<div class="foot a-fade" style="--i:4"><p class="foot-l">Invariant · Property-based testing</p><p class="foot-r">04</p></div>
+<aside>On the left is a classic test: one hand-picked case. On the right is a Hypothesis test from our project. The @given decorator says: give me lists of random bank operations. The body says the rule: no balance is ever negative. Every run, Hypothesis tries two hundred or more random histories of deposits, withdrawals and transfers against this one rule.</aside>
+</section>
