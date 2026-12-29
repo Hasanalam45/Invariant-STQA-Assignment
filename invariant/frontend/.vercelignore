@@ -1,0 +1,4 @@
+# Uploaded by `npx vercel` from this folder. engine/ (generated) must be uploaded,
+# because ../backend is not part of a CLI upload.
+node_modules
+.next

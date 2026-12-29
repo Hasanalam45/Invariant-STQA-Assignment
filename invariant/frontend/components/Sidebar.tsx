@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation';
 import { BookOpen, History, LayoutGrid, Search } from 'lucide-react';
 import { useAppData } from './AppData';
 import { Logo, StatusDot } from './ui';
+import { CLOUD } from '@/lib/api';
 import type { RunSummary } from '@/lib/types';
 
 function systemScore(runs: RunSummary[] | null, id: string) {
@@ -75,6 +76,17 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
       </div>
 
       <div className="mt-auto hidden flex-col gap-2.5 rounded-xl border border-line bg-white/[0.03] p-3.5 md:flex">
+        {CLOUD ? (<>
+          <div className="flex justify-between text-[12px]">
+            <span className="text-muted">Engine</span>
+            {apiDown ? <span className="text-danger-text">● API offline</span> : <span className="text-ok">● Online</span>}
+          </div>
+          <div className="font-mono text-[11px] leading-relaxed text-muted">
+            fast-check · in this site
+            <br />
+            hypothesis → run locally
+          </div>
+        </>) : (<>
         <div className="flex justify-between text-[12px]">
           <span className="text-muted">Hypothesis worker</span>
           {apiDown ? <span className="text-danger-text">● API offline</span>
@@ -87,6 +99,7 @@ export function Sidebar({ onSearch }: { onSearch: () => void }) {
           <br />
           express → localhost:4000
         </div>
+        </>)}
       </div>
     </aside>
   );

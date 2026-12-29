@@ -4,7 +4,7 @@ import { motion } from 'motion/react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AlertTriangle, Bug } from 'lucide-react';
-import { api } from '@/lib/api';
+import { api, CLOUD } from '@/lib/api';
 import { fmtDuration } from '@/lib/format';
 import { useRun } from '@/lib/useRun';
 import type { Engine } from '@/lib/types';
@@ -16,7 +16,7 @@ import { RulesCard } from './RulesCard';
 import { ShrinkCard } from './ShrinkCard';
 
 interface Settings { engine: Engine; examples: number; bug: boolean }
-const DEFAULTS: Settings = { engine: 'hypothesis', examples: 200, bug: true };
+const DEFAULTS: Settings = { engine: CLOUD ? 'fast-check' : 'hypothesis', examples: 200, bug: true };
 
 const rise = {
   hidden: { opacity: 0, y: 14 },
@@ -42,7 +42,10 @@ export function Lab({ systemId }: { systemId: string }) {
 
   // Settings survive a page reload.
   useEffect(() => {
-    try { setSettings({ ...DEFAULTS, ...JSON.parse(localStorage.getItem('invariant:settings') || '{}') }); } catch { /* defaults */ }
+    try {
+      const saved = { ...DEFAULTS, ...JSON.parse(localStorage.getItem('invariant:settings') || '{}') };
+      setSettings(CLOUD ? { ...saved, engine: 'fast-check' } : saved); // online there is no Python
+    } catch { /* defaults */ }
   }, []);
   const update = (patch: Partial<Settings>) => setSettings((s) => {
     const next = { ...s, ...patch };
@@ -112,7 +115,7 @@ export function Lab({ systemId }: { systemId: string }) {
   const states = run ? Object.values(run.rules) : [];
   const held = states.filter((r) => r.status === 'passed').length;
   const steps = states.reduce((n, r) => n + Math.max(0, r.shrinkSteps.length - 1), 0);
-  const problem = apiDown ? 'The API is not reachable. Start the backend with "npm start" in invariant/backend.'
+  const problem = apiDown ? (CLOUD ? 'The API is not reachable. Reload the page in a moment.' : 'The API is not reachable. Start it with "npm run all" in the invariant folder.')
     : startError ?? run?.error ?? streamError;
 
   return (
@@ -129,7 +132,7 @@ export function Lab({ systemId }: { systemId: string }) {
         </div>
         <div className="ml-auto flex flex-wrap items-center gap-2.5">
           <Segmented label="Engine" value={settings.engine} onChange={(engine) => update({ engine })}
-            options={[{ value: 'hypothesis', label: 'Hypothesis' }, { value: 'fast-check', label: 'fast-check' }]} />
+            options={CLOUD ? [{ value: 'fast-check', label: 'fast-check' }] : [{ value: 'hypothesis', label: 'Hypothesis' }, { value: 'fast-check', label: 'fast-check' }]} />
           <Segmented label="Examples per rule" value={settings.examples} onChange={(examples) => update({ examples })}
             options={[100, 200, 500, 1000].map((n) => ({ value: n, label: n.toLocaleString() }))} />
           <Toggle label="Inject bug" on={settings.bug} onChange={(bug) => update({ bug })} />
@@ -144,6 +147,12 @@ export function Lab({ systemId }: { systemId: string }) {
         <div role="alert" className="mx-5 mt-4 flex items-start gap-3 rounded-xl border border-danger/30 bg-danger/[0.07] px-4 py-3 text-[13px] text-fg-2 md:mx-7">
           <AlertTriangle size={16} className="mt-0.5 shrink-0 text-danger-text" />
           <span className="whitespace-pre-wrap">{problem}</span>
+        </div>
+      )}
+
+      {CLOUD && (
+        <div className="mx-5 mt-4 text-[12.5px] text-muted md:mx-7">
+          Online demo: runs use <span className="text-fg-2">fast-check</span>. Hypothesis needs Python, so it runs when you start the project on your own computer with <span className="font-mono text-fg-2">npm run all</span>.
         </div>
       )}
 

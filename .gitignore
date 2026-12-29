@@ -10,3 +10,7 @@ report/_build/report.html
 
 # Not part of this assignment
 AOA-Assignment-2-*.pdf
+
+# Generated from ../backend by frontend/scripts/sync-engine.mjs
+invariant/frontend/engine/
+.vercel/

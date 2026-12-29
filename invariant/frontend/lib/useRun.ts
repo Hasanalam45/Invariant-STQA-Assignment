@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { api } from './api';
+import { api, CLOUD } from './api';
+import { getRun } from './localRuns';
 import { applyEvent } from './runReducer';
 import type { Run, RunEvent } from './types';
 
@@ -27,6 +28,15 @@ export function useRun(runId: string | null) {
       if (frame) return;
       frame = requestAnimationFrame(() => { frame = 0; setVersion((v) => v + 1); });
     };
+
+    // Online the run is already finished and saved in this browser.
+    if (CLOUD) {
+      const saved = getRun(runId);
+      runRef.current = saved ? structuredClone(saved) : null;
+      if (!saved) setError('This run is not saved in this browser.');
+      schedule();
+      return () => { if (frame) cancelAnimationFrame(frame); };
+    }
 
     const source = new EventSource(api.eventsUrl(runId));
     source.onmessage = (msg) => {
